@@ -1,0 +1,6 @@
+#pragma once
+#define SOC_WINDOW 30
+static const float SOC_FEAT_MIN[7] = {2.792680000e+00f, -1.782244000e+01f, -1.009522000e+01f, -5.086267324e+01f, 2.815542667e+00f, -8.131199333e+00f, -2.820046878e+01f};
+static const float SOC_FEAT_MAX[7] = {4.213940000e+00f, 5.999610000e+00f, 2.628963000e+01f, 2.518027562e+01f, 4.194279375e+00f, 3.430855333e+00f, 1.181979184e+01f};
+static const float SOC_MIN = 0.000000000e+00f;
+static const float SOC_MAX = 1.000501876e+00f;

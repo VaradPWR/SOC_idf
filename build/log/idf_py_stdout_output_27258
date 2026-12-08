@@ -1,0 +1,53 @@
+Command: ninja flash
+[1/5] cd /home/user/battery-state-of-charge-estimation/soc_esp32/build && /home/user/.espressif/python_env/idf6.2_py3.14_env/bin/python /home/user/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/user/battery-state-of-charge-estimation/soc_esp32/build/partition_table/partition-table.bin /home/user/battery-state-of-charge-estimation/soc_esp32/build/soc_esp32.bin
+soc_esp32.bin binary size 0x3c0d0 bytes. Smallest app partition is 0x100000 bytes. 0xc3f30 bytes (77%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /home/user/battery-state-of-charge-estimation/soc_esp32/build/bootloader && /home/user/.espressif/python_env/idf6.2_py3.14_env/bin/python /home/user/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/user/battery-state-of-charge-estimation/soc_esp32/build/bootloader/bootloader.bin
+Bootloader binary size 0x64e0 bytes. 0xb20 bytes (10%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] Running utility command for flash
+esptool --chip esp32 -p /dev/ttyUSB0 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size 2MB 0x1000 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 soc_esp32.bin --diff-with bootloader/bootloader_flashed.bin partition_table/partition-table_flashed.bin soc_esp32_flashed.bin
+esptool v5.4.0
+Serial port /dev/ttyUSB0:
+Connecting..............
+[1A[2K[1A[2KConnected to ESP32 on /dev/ttyUSB0:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                f8:b3:b7:2a:14:d4
+
+Uploading stub flasher...
+Running stub flasher...
+[1A[2K[1A[2KStub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00001000...
+SHA digest in image updated.
+SHA digest in image updated.
+No changed sectors found, verifying if data is in flash...
+[1A[2K'bootloader/bootloader.bin' at 0x00001000 verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+No changed sectors found, verifying if data is in flash...
+[1A[2K'partition_table/partition-table.bin' at 0x00008000 verified.
+
+Writing 'soc_esp32.bin' at 0x00010000...
+Changed data sectors found, fast reflashing...
+Reflashing 1 changed sector at 0x00010000...
+Flash will be erased from 0x00010000 to 0x00010fff...
+Compressed 4096 bytes to 2020...
+[2KWriting at 0x00011000 [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m 100.0% 1.97kB/1.97kB [0s] 
+[1A[2K[1A[2KWrote 4096 bytes (2020 compressed) at 0x00010000 in 0.1 seconds (651.1 kbit/s).
+Reflashing 59 changed sectors at 0x00012000...
+Flash will be erased from 0x00012000 to 0x0004cfff...
+Compressed 241664 bytes to 145214...
+[2KWriting at 0x0001cda6 [38;2;249;38;114m━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━[0m  11.3% 16.00kB/141.81kB [0s] [2KWriting at 0x00023115 [38;2;249;38;114m━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━[0m  22.6% 32.00kB/141.81kB [0s] [2KWriting at 0x00028699 [38;2;249;38;114m━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m  33.8% 48.00kB/141.81kB [1s] [2KWriting at 0x0002dc06 [38;2;249;38;114m━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━━━━━━━━━━━[0m  45.1% 64.00kB/141.81kB [1s] [2KWriting at 0x000333ef [38;2;249;38;114m━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━━━━━━━━[0m  56.4% 80.00kB/141.81kB [2s] [2KWriting at 0x000394b2 [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━[0m  67.7% 96.00kB/141.81kB [2s] [2KWriting at 0x00040cee [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━[0m  79.0% 112.00kB/141.81kB [2s] [2KWriting at 0x00046ec9 [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━[0m  90.3% 128.00kB/141.81kB [3s] [2KWriting at 0x0004d000 [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m 100.0% 141.81kB/141.81kB [3s] 
+[1A[2K[1A[2KWrote 241664 bytes (145214 compressed) at 0x00012000 in 3.9 seconds (496.3 kbit/s).
+Verifying written data...
+[1A[2KHash of data verified.
+
+Hard resetting via RTS pin...

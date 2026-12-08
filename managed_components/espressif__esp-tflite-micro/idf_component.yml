@@ -1,0 +1,21 @@
+dependencies:
+  espressif/esp-nn:
+    version: ^1.5.0
+  idf:
+    version: '>=5.1'
+description: TensorFlow Lite Micro component for ESP-IDF
+documentation: https://github.com/espressif/esp-tflite-micro#readme
+files:
+  exclude:
+  - scripts
+  - .gitlab-ci.yml
+  - .github
+  include:
+  - idf_component.yml
+issues: https://github.com/espressif/esp-tflite-micro/issues
+repository: git://github.com/espressif/esp-tflite-micro.git
+repository_info:
+  commit_sha: 131773e66a9860ae88a32bde952676af4615f338
+  path: .
+url: https://github.com/espressif/esp-tflite-micro
+version: 1.4.4
