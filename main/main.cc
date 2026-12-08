@@ -8,22 +8,20 @@
 
 static const char *TAG = "soc";
 
-// ---------------- wiring / sensor settings ----------------
 #define PIN_I2C_SDA       21
 #define PIN_I2C_SCL       22
 #define I2C_FREQ_HZ       400000
 #define INA219_ADDR       0x40
 #define SHUNT_OHMS        0.1f
-#define CURRENT_SIGN      (-1.0f)   // model needs NEGATIVE current while discharging
-#define CURRENT_OFFSET_A  0.0f      // zero-current offset, measure with no load
-#define CELL_ON_VIN_PLUS  1         // 1: cell on VIN+, load on VIN- (adds the shunt drop back to V)
-                                    // 0: cell on VIN-, load on VIN+ (then use CURRENT_SIGN +1)
-#define T_FIXED_C         25.0f     // NTC removed for now
+#define CURRENT_SIGN      (-1.0f)  
+#define CURRENT_OFFSET_A  0.0f     
+#define CELL_ON_VIN_PLUS  1         
+#define T_FIXED_C         25.0f    
 
 // ---------------- coulomb counting settings ----------------
-#define CELL_CAPACITY_AH  3.0f      // usable capacity of YOUR cell (LG HG2 is rated 3.0 Ah; measure it)
-#define CC_SOC_INIT       1.0f      // SOC at power-up: 1.0 only if the cell was fully charged and rested
-#define CC_MAX_GAP_S      10.0f     // do not integrate across gaps longer than this
+#define CELL_CAPACITY_AH  3.0f      
+#define CC_SOC_INIT       1.0f     
+#define CC_MAX_GAP_S      10.0f   
 
 #define INA_REG_CONFIG 0x00
 #define INA_REG_SHUNT  0x01
@@ -66,7 +64,6 @@ static esp_err_t ina219_init() {
     ESP_LOGE(TAG, "INA219 NOT found at 0x%02X - check wiring", INA219_ADDR);
     return ESP_ERR_NOT_FOUND;
   }
-  // 16 V range, PGA /8 (+-320 mV), 128-sample averaging, continuous shunt+bus
   return wr16(INA_REG_CONFIG, 0x1FFF);
 }
 
@@ -74,14 +71,14 @@ static esp_err_t ina219_init() {
 static esp_err_t read_voltage_v(float *v) {
   uint16_t bus;
   esp_err_t e = rd16(INA_REG_BUS, &bus);
-  if (e == ESP_OK) *v = (float)(bus >> 3) * 0.004f;       // bits 15..3, LSB = 4 mV
+  if (e == ESP_OK) *v = (float)(bus >> 3) * 0.004f;      
   return e;
 }
 
 static esp_err_t read_current_a(float *i) {
   uint16_t sh;
   esp_err_t e = rd16(INA_REG_SHUNT, &sh);
-  if (e == ESP_OK)                                         // shunt LSB = 10 uV
+  if (e == ESP_OK)                                       
     *i = CURRENT_SIGN * ((int16_t)sh * 10e-6f / SHUNT_OHMS) - CURRENT_OFFSET_A;
   return e;
 }
@@ -108,7 +105,7 @@ static void soc_task(void *) {
   int64_t last_us = t0_us;
   TickType_t last = xTaskGetTickCount();
   for (;;) {
-    vTaskDelayUntil(&last, pdMS_TO_TICKS(1000));   // exactly 1 Hz, matches training
+    vTaskDelayUntil(&last, pdMS_TO_TICKS(1000));  
 
     float v, i;
     if (read_voltage_v(&v) != ESP_OK || read_current_a(&i) != ESP_OK) {
@@ -116,7 +113,7 @@ static void soc_task(void *) {
       continue;
     }
 #if CELL_ON_VIN_PLUS
-    v -= i * SHUNT_OHMS;                           // i is negative while discharging, so this adds the drop back
+    v -= i * SHUNT_OHMS;                         
 #endif
     if (v < 2.5f) {
       ESP_LOGW(TAG, "no cell detected (V=%.3f) - skipping", v);
@@ -124,7 +121,6 @@ static void soc_task(void *) {
     }
     float t = read_temp_c();
 
-    // ---- coulomb counting (real elapsed time, so skipped seconds are bridged correctly) ----
     const int64_t now_us = esp_timer_get_time();
     const float dt_s = (float)((now_us - last_us) / 1e6);
     last_us = now_us;
